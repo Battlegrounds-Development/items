@@ -13,4 +13,6 @@ base {
 
 dependencies {
     compileOnly "me.remag501:core-api:1.0.0"
+    // Tests construct classes that take core-api types (e.g. NamespaceService).
+    testImplementation "me.remag501:core-api:1.0.0"
 }
