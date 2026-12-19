@@ -1,5 +1,7 @@
 # Changelog
 
+> History of the Maven era; releases from 1.x Gradle onward are documented on [GitHub Releases](https://github.com/Battlegrounds-Development/items/releases).
+
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
 ## [1.1.2](https://github.com/Battlegrounds-Development/items/compare/v1.1.1...v1.1.2) (2026-03-27)
