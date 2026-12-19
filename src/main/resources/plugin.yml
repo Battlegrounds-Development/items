@@ -6,15 +6,20 @@ api-version: '1.21'
 
 commands:
   itemsbgs:
-    description: Gives a special item (molotov or grenade) to the player.
-    usage: /giveitems <molotov|grenade> [amount]
-    permission: molotovgrenades.give
+    description: Gives a special item (molotov, teargas or grenade) to a player.
+    usage: /itemsbgs give <player> <item_id> [amount]
+    permission: itemsbgs.give
     permission-message: You do not have permission to use this command.
 
 permissions:
-  molotovgrenades.give:
-    description: Allows users to use the /giveitems command.
+  itemsbgs.give:
+    description: Allows use of /itemsbgs and /bgs item give.
     default: op
+  molotovgrenades.give:
+    description: Legacy alias for itemsbgs.give, kept so existing permission grants keep working.
+    default: op
+    children:
+      itemsbgs.give: true
 
 depend:
   - BGSCore

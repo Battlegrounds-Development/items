@@ -34,9 +34,11 @@ Throwable combat items for the Battlegrounds server: **molotovs**, **tear gas** 
 
 | Command | Permission | Description |
 |---|---|---|
-| `/itemsbgs` | `molotovgrenades.give` (default: op) | Shows usage and the list of item ids. |
-| `/itemsbgs give <player> <item_id> [amount]` | `molotovgrenades.give` + `itemsbgs.give` (default: op) | Gives a player `molotov`, `teargas` or `grenade`. |
+| `/itemsbgs` | `itemsbgs.give` (default: op) | Shows usage and the list of item ids. |
+| `/itemsbgs give <player> <item_id> [amount]` | `itemsbgs.give` (default: op) | Gives a player `molotov`, `teargas` or `grenade`. |
 | `/bgs item give <player> <item_id> [amount]` | `itemsbgs.give` | Same command, registered under BGSCore's `/bgs` router. |
+
+`molotovgrenades.give` (the old permission name) is still declared as a parent of `itemsbgs.give`, so existing grants keep working.
 
 ## Building from source
 
