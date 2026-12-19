@@ -3,6 +3,7 @@ package me.remag501.item.item;
 import me.remag501.core.api.namespace.NamespaceService;
 import me.remag501.core.api.task.TaskService;
 import me.remag501.item.model.AbstractTargetingItem;
+import me.remag501.item.runnable.MolotovFireRegistry;
 import me.remag501.item.runnable.MolotovTracker;
 import org.bukkit.*;
 import org.bukkit.entity.Item;
@@ -24,10 +25,12 @@ public class MolotovItem extends AbstractTargetingItem {
 
     private final TaskService taskService;
     private final NamespaceService namespaceService;
+    private final MolotovFireRegistry fireRegistry;
 
-    public MolotovItem(TaskService taskService, NamespaceService namespaceService) {
+    public MolotovItem(TaskService taskService, NamespaceService namespaceService, MolotovFireRegistry fireRegistry) {
         this.taskService = taskService;
         this.namespaceService = namespaceService;
+        this.fireRegistry = fireRegistry;
     }
 
     @Override
@@ -78,7 +81,6 @@ public class MolotovItem extends AbstractTargetingItem {
         NamespacedKey key = namespaceService.getCustomItemKey();
         molotovItem.getPersistentDataContainer().set(key, PersistentDataType.STRING, getId());
 
-        // Industry Standard: Pass the plugin dependency into the new class
-        taskService.subscribe(new MolotovTracker(taskService, molotovItem));
+        taskService.subscribe(new MolotovTracker(taskService, fireRegistry, molotovItem));
     }
 }

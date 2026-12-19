@@ -11,6 +11,7 @@ import me.remag501.item.item.MolotovItem;
 import me.remag501.item.item.TearGasItem;
 import me.remag501.item.listener.ItemListener;
 import me.remag501.item.manager.ItemManager;
+import me.remag501.item.runnable.MolotovFireRegistry;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -22,6 +23,7 @@ public class ItemsPlugin extends JavaPlugin {
     private ItemManager itemManager;
     private TaskService taskService;
     private NamespaceService namespaceService;
+    private final MolotovFireRegistry molotovFireRegistry = new MolotovFireRegistry();
 
     @Override
     public void onEnable() {
@@ -56,13 +58,15 @@ public class ItemsPlugin extends JavaPlugin {
      * Adding a new item simply requires adding a line here.
      */
     private void registerCustomItems() {
-        itemManager.registerItem(new MolotovItem(taskService, namespaceService));
+        itemManager.registerItem(new MolotovItem(taskService, namespaceService, molotovFireRegistry));
         itemManager.registerItem(new TearGasItem(taskService, namespaceService));
         itemManager.registerItem(new GrenadeItem());
     }
 
     @Override
     public void onDisable() {
+        // Timed fire cleanup runs on BGSCore's scheduler; clear whatever it hasn't reached yet.
+        molotovFireRegistry.extinguishAll();
         getLogger().info("ItemsBGS has been disabled!");
     }
 
