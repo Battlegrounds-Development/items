@@ -40,11 +40,15 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
         String subCommand = args[0].toLowerCase();
 
-        if (subCommand.equals("give")) {
-            return handleGiveCommand(sender, args);
-        } else {
-            sender.sendMessage("§cUnknown subcommand. Use /itemsbgs help or /itemsbgs give.");
-            return true;
+        switch (subCommand) {
+            case "give":
+                return handleGiveCommand(sender, args);
+            case "help":
+                sendUsage(sender);
+                return true;
+            default:
+                sender.sendMessage("§cUnknown subcommand. Use /itemsbgs help or /itemsbgs give.");
+                return true;
         }
     }
 
@@ -82,11 +86,15 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
         ItemStack itemToGive = itemManager.createItemStack(itemId, amount);
 
         if (itemToGive != null) {
-            targetPlayer.getInventory().addItem(itemToGive);
-            if(sender.getName() == "CONSOLE")
-                targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + ".");
-            else
+            // Whatever doesn't fit in a full inventory is dropped at the player's feet, not lost
+            for (ItemStack leftover : targetPlayer.getInventory().addItem(itemToGive).values()) {
+                targetPlayer.getWorld().dropItemNaturally(targetPlayer.getLocation(), leftover);
+            }
+            if (sender instanceof Player) {
                 targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + " from " + sender.getName() + ".");
+            } else {
+                targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + ".");
+            }
 
             if (!sender.equals(targetPlayer)) {
                 sender.sendMessage("§aSuccessfully gave §b" + amount + " " + itemId + "§a to " + targetPlayer.getName() + ".");
