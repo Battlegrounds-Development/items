@@ -1,6 +1,6 @@
 package me.remag501.item.runnable;
 
-import me.remag501.bgscore.api.task.KeyedTickable;
+import me.remag501.core.api.task.KeyedTickable;
 import me.remag501.item.item.TearGasItem;
 import org.bukkit.Color;
 import org.bukkit.Location;

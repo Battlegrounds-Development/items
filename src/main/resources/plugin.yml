@@ -1,5 +1,5 @@
-name: ${project.name}
-version: ${project.version}
+name: BGSItems
+version: '${version}'
 
 main: me.remag501.item.ItemsPlugin
 api-version: '1.21'
