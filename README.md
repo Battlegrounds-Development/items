@@ -1,7 +1,7 @@
 # BGSItems
 
 [![CI](https://github.com/Battlegrounds-Development/items/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/items/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Battlegrounds-Development/items?sort=semver&display_name=tag)](https://github.com/Battlegrounds-Development/items/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Battlegrounds-Development/items?display_name=tag)](https://github.com/Battlegrounds-Development/items/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/items/total)](https://github.com/Battlegrounds-Development/items/releases)
 ![Paper](https://img.shields.io/badge/Paper-1.21.8-blue)
 ![Java](https://img.shields.io/badge/Java-21-orange)
