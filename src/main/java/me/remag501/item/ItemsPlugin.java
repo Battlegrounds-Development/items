@@ -1,15 +1,14 @@
 package me.remag501.item;
 
-import me.remag501.bgscore.api.BGSApi;
-import me.remag501.bgscore.api.command.CommandService;
-import me.remag501.bgscore.api.event.EventService;
-import me.remag501.bgscore.api.namespace.NamespaceService;
-import me.remag501.bgscore.api.task.TaskService;
+import me.remag501.core.api.BGSApi;
+import me.remag501.core.api.command.CommandService;
+import me.remag501.core.api.event.EventService;
+import me.remag501.core.api.namespace.NamespaceService;
+import me.remag501.core.api.task.TaskService;
 import me.remag501.item.command.ItemsBGSCommand;
 import me.remag501.item.item.GrenadeItem;
 import me.remag501.item.item.MolotovItem;
 import me.remag501.item.item.TearGasItem;
-//import me.remag501.itemsbgs.listener.ItemListener;
 import me.remag501.item.listener.ItemListener;
 import me.remag501.item.manager.ItemManager;
 import org.bukkit.plugin.java.JavaPlugin;

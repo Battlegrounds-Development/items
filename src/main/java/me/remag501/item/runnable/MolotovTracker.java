@@ -1,7 +1,7 @@
 package me.remag501.item.runnable;
 
-import me.remag501.bgscore.api.task.KeyedTickable;
-import me.remag501.bgscore.api.task.TaskService;
+import me.remag501.core.api.task.KeyedTickable;
+import me.remag501.core.api.task.TaskService;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;

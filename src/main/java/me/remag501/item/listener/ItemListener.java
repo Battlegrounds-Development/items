@@ -1,6 +1,6 @@
 package me.remag501.item.listener;
 
-import me.remag501.bgscore.api.event.EventService;
+import me.remag501.core.api.event.EventService;
 import me.remag501.item.manager.ItemManager;
 import me.remag501.item.model.CustomItem;
 import me.remag501.item.model.ProjectileItem;
