@@ -13,6 +13,7 @@ import java.util.UUID;
 public class MolotovTracker implements KeyedTickable {
 
     private final TaskService taskService;
+    private final MolotovFireRegistry fireRegistry;
     private final Item item;
     private int ticksStationary = 0;
 
@@ -22,8 +23,9 @@ public class MolotovTracker implements KeyedTickable {
     private static final int FIRE_RADIUS = 2;
     private static final int FIRE_DURATION = 60;
 
-    public MolotovTracker(TaskService taskService, Item item) {
+    public MolotovTracker(TaskService taskService, MolotovFireRegistry fireRegistry, Item item) {
         this.taskService = taskService;
+        this.fireRegistry = fireRegistry;
         this.item = item;
     }
 
@@ -79,15 +81,13 @@ public class MolotovTracker implements KeyedTickable {
                 Block blockBelow = location.clone().add(x, -1, z).getBlock();
                 Block fireBlock = blockBelow.getRelative(0, 1, 0);
 
-                if (blockBelow.getType().isSolid() && fireBlock.getType() == Material.AIR) {
+                // isAir() also matches CAVE_AIR/VOID_AIR, which an == AIR check skipped
+                if (blockBelow.getType().isSolid() && fireBlock.getType().isAir()) {
                     fireBlock.setType(Material.FIRE);
+                    fireRegistry.track(fireBlock);
 
-                    // Using the new Core API for delayed cleanup!
-                    taskService.delay(FIRE_DURATION, () -> {
-                        if (fireBlock.getType() == Material.FIRE) {
-                            fireBlock.setType(Material.AIR);
-                        }
-                    });
+                    // Timed cleanup; the registry also clears it on disable if this never runs
+                    taskService.delay(FIRE_DURATION, () -> fireRegistry.extinguish(fireBlock));
                 }
             }
         }
