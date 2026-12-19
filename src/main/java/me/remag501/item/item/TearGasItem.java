@@ -84,6 +84,8 @@ public class TearGasItem extends AbstractTargetingItem {
         tearGasCanister.setInvulnerable(true);
         tearGasCanister.setPickupDelay(32767); // Max pickup delay
         tearGasCanister.setGravity(true); // Ensure it has gravity
+        // Never save the in-flight canister (see MolotovItem): it must not outlive its tracker.
+        tearGasCanister.setPersistent(false);
 
         // 3. Apply the velocity
         Vector velocity = targetLocation.toVector().subtract(eyeLoc.toVector());

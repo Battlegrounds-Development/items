@@ -66,6 +66,9 @@ public class MolotovItem extends AbstractTargetingItem {
         Item molotovItem = activator.getWorld().dropItem(activator.getEyeLocation(), torchStack);
         molotovItem.setInvulnerable(true);
         molotovItem.setPickupDelay(32767);
+        // Never save the in-flight bottle: if its chunk unloads or the server stops before
+        // MolotovTracker fires it, it would otherwise come back as a dud nobody can pick up.
+        molotovItem.setPersistent(false);
 
         Vector velocity = targetLocation.toVector().subtract(activator.getEyeLocation().toVector());
         velocity.normalize().multiply(1.5).setY(velocity.getY() + 0.3);
