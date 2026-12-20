@@ -33,6 +33,12 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // /bgs item routes here without plugin.yml's command permission, so check it for every subcommand
+        if (!sender.hasPermission("itemsbgs.give")) {
+            sender.sendMessage("§cYou do not have permission to use this command.");
+            return true;
+        }
+
         if (args.length == 0) {
             sendUsage(sender);
             return true;
@@ -40,20 +46,19 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
         String subCommand = args[0].toLowerCase();
 
-        if (subCommand.equals("give")) {
-            return handleGiveCommand(sender, args);
-        } else {
-            sender.sendMessage("§cUnknown subcommand. Use /itemsbgs help or /itemsbgs give.");
-            return true;
+        switch (subCommand) {
+            case "give":
+                return handleGiveCommand(sender, args);
+            case "help":
+                sendUsage(sender);
+                return true;
+            default:
+                sender.sendMessage("§cUnknown subcommand. Use /itemsbgs help or /itemsbgs give.");
+                return true;
         }
     }
 
     private boolean handleGiveCommand(CommandSender sender, String[] args) {
-        if (!sender.hasPermission("itemsbgs.give")) {
-            sender.sendMessage("§cYou do not have permission to use the 'give' command.");
-            return true;
-        }
-
         if (args.length < 3) {
             sender.sendMessage("§cUsage: /itemsbgs give <player> <item_id> [amount]");
             return true;
@@ -82,11 +87,15 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
         ItemStack itemToGive = itemManager.createItemStack(itemId, amount);
 
         if (itemToGive != null) {
-            targetPlayer.getInventory().addItem(itemToGive);
-            if(sender.getName() == "CONSOLE")
-                targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + ".");
-            else
+            // Whatever doesn't fit in a full inventory is dropped at the player's feet, not lost
+            for (ItemStack leftover : targetPlayer.getInventory().addItem(itemToGive).values()) {
+                targetPlayer.getWorld().dropItemNaturally(targetPlayer.getLocation(), leftover);
+            }
+            if (sender instanceof Player) {
                 targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + " from " + sender.getName() + ".");
+            } else {
+                targetPlayer.sendMessage("§6§lITEMS §8» §7You received " + amount + " " + itemId + ".");
+            }
 
             if (!sender.equals(targetPlayer)) {
                 sender.sendMessage("§aSuccessfully gave §b" + amount + " " + itemId + "§a to " + targetPlayer.getName() + ".");
@@ -100,6 +109,10 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
+        if (!sender.hasPermission("itemsbgs.give")) {
+            return new ArrayList<>();
+        }
+
         if (args.length == 1) {
             // Suggest subcommands
             return List.of("give", "help").stream()
@@ -107,7 +120,7 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
                     .collect(Collectors.toList());
         }
 
-        if (args[0].equalsIgnoreCase("give") && sender.hasPermission("itemsbgs.give")) {
+        if (args[0].equalsIgnoreCase("give")) {
             if (args.length == 2) {
                 // Suggest online players
                 return Bukkit.getOnlinePlayers().stream()
