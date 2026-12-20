@@ -33,6 +33,12 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // /bgs item routes here without plugin.yml's command permission, so check it for every subcommand
+        if (!sender.hasPermission("itemsbgs.give")) {
+            sender.sendMessage("§cYou do not have permission to use this command.");
+            return true;
+        }
+
         if (args.length == 0) {
             sendUsage(sender);
             return true;
@@ -53,11 +59,6 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean handleGiveCommand(CommandSender sender, String[] args) {
-        if (!sender.hasPermission("itemsbgs.give")) {
-            sender.sendMessage("§cYou do not have permission to use the 'give' command.");
-            return true;
-        }
-
         if (args.length < 3) {
             sender.sendMessage("§cUsage: /itemsbgs give <player> <item_id> [amount]");
             return true;
@@ -108,6 +109,10 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
+        if (!sender.hasPermission("itemsbgs.give")) {
+            return new ArrayList<>();
+        }
+
         if (args.length == 1) {
             // Suggest subcommands
             return List.of("give", "help").stream()
@@ -115,7 +120,7 @@ public class ItemsBGSCommand implements CommandExecutor, TabCompleter {
                     .collect(Collectors.toList());
         }
 
-        if (args[0].equalsIgnoreCase("give") && sender.hasPermission("itemsbgs.give")) {
+        if (args[0].equalsIgnoreCase("give")) {
             if (args.length == 2) {
                 // Suggest online players
                 return Bukkit.getOnlinePlayers().stream()
