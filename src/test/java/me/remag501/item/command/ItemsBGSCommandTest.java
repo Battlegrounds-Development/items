@@ -1,6 +1,8 @@
 package me.remag501.item.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Proxy;
@@ -49,6 +51,7 @@ class ItemsBGSCommandTest {
     @Test
     void helpShowsUsageInsteadOfUnknownSubcommand() {
         PlayerMock player = server.addPlayer();
+        player.setOp(true);
 
         run(player, "help");
 
@@ -90,5 +93,52 @@ class ItemsBGSCommandTest {
 
         String message = target.nextMessage();
         assertTrue(message.endsWith(" from Admin."), message);
+    }
+
+    private boolean holdsGrenade(PlayerMock player) {
+        for (ItemStack stack : player.getInventory().getContents()) {
+            if (stack != null && "grenade".equals(itemManager.getCustomItemId(stack))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // /bgs item ... is routed by BGSCore straight to this executor, so plugin.yml's
+    // "permission: itemsbgs.give" on /itemsbgs doesn't apply there: the executor must check it.
+
+    @Test
+    void nonOpCannotGiveThemselvesItems() {
+        PlayerMock player = server.addPlayer("Player");
+        player.setOp(false);
+
+        run(player, "give", "Player", "grenade", "5");
+
+        assertFalse(holdsGrenade(player), "a non-op must not receive items");
+        assertTrue(player.nextMessage().contains("do not have permission"));
+    }
+
+    @Test
+    void nonOpIsRefusedForEverySubcommand() {
+        PlayerMock player = server.addPlayer();
+        player.setOp(false);
+
+        run(player);
+        run(player, "help");
+
+        assertTrue(player.nextMessage().contains("do not have permission"));
+        assertTrue(player.nextMessage().contains("do not have permission"));
+        assertNull(player.nextMessage());
+        assertTrue(command.onTabComplete(player, null, "itemsbgs", new String[] {""}).isEmpty());
+    }
+
+    @Test
+    void playerWithPermissionCanGive() {
+        PlayerMock player = server.addPlayer("Player");
+        player.addAttachment(MockBukkit.createMockPlugin(), "itemsbgs.give", true);
+
+        run(player, "give", "Player", "grenade");
+
+        assertTrue(holdsGrenade(player));
     }
 }
